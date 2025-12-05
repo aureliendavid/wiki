@@ -219,8 +219,10 @@ Representation | str | D | ID of DASH representation | DRID
 ASID | uint | D | ID of parent DASH Adaptation Set | DAID    
 SSR | sint | D | ID of Adaptation Set:  <br/>
 - same value as ASID: regular SSR not used for cross-AS switching  <br/>- ID of another AdaptationSet: enable cross-AS switching between this AS and the referenced one  <br/>- negative value: LL-HLS compatability mode | SSRR    
+ASQuery | str | D | Query string to add to this Adaptation Set when requesting segments | ASQR    
 MuxSrc | str | D | Name of mux source(s), set by dasher to direct its outputs | MSRC    
 DashMode | uint | D | DASH mode to be used by multiplexer if any, set by dasher. 0 is no DASH, 1 is regular DASH, 2 is VoD | DMOD    
+InitBase64 | bool | D | Indicate that multiplexer should send the base64 encoded version of the init segment | IB64    
 SegSync | bool | D | Indicate segment must be completely flushed before sending segment/fragment size events | DFSS    
 DashDur | frac | D | DASH target segment duration in seconds | DDUR    
 FragDur | frac | D | DASH target fragment duration in seconds | FDUR    
@@ -565,6 +567,8 @@ av1 ivf obu av1b | AOM AV1 Video
 vp8 ivf | VP8 Video    
 vp9 ivf | VP9 Video    
 vp10 ivf | VP10 Video    
+avsv avs3 | AVS3 Video    
+avsa avs3 | AVS3 Audio    
 mhas | MPEG-H Audio    
 mhas | MPEG-H AudioMux    
 prores apch | ProRes Video 422 HQ    
