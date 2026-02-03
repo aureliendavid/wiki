@@ -53,7 +53,9 @@ Playlist refreshing will abort:
 - if the input playlist has a line not ending with a LF `(\n)` character, in order to avoid asynchronous issues when reading the playlist.  
 - if the input playlist has not been modified for the [timeout](#timeout) option value (infinite by default).  
 
-
+  
+_Note: When the source playlist is a GFIO object, URLs inside the playlist are NOT translated into GFIO objects._  
+  
 ## Playlist directives  
 A playlist directive line can contain zero or more directives, separated with space. The following directives are supported:  
 
@@ -75,6 +77,13 @@ _Note: When sources are ISOBMFF files or segments on local storage or GF_FileIO 
 - mark: only inject marker for the splice period and do not load any replacement content (cf below).  
 - sprops=STR: assigns properties described in `STR` to all PIDs of the main content during a splice (cf below). `STR` is formatted according to `gpac -h doc` using the default parameter set.  
 - chap=NAME: assigns chapter name at the start of next URL (filter always removes source chapter names).  
+- base_url=PATH: overrides base URL for all following entries in the playlist. To reset, use an empty string.  
+
+  
+When the playlist is transmitted as packets (pipes, sockets, ...), the following directives also apply:  
+
+- replace: replaces the entire playlist content with new packet payload, otherwise concatenate (payload must start with `#replace`).  
+- purge: avoids having the playlist continuously growing by removing all inactive content before previous `#purge` directive, evaluated at each new packet only (payload must start with `#purge`).  
 
   
 The following global options (applying to the filter, not the sources) may also be set in the playlist:  
