@@ -362,6 +362,9 @@ OriginalPTS | luint | DP | indicate original PTS or PCR when remapping M2TS PCR 
 OriginalDTS | luint | DP | indicate original DTS when remapping M2TS PCR | ODTS    
 MABRBaseURLs | strl | D | optionnal URLs for MABR - if first is `none`source server is not declared as repair server | MABU    
 Forced | bool | DP | indicate packet is a forced subtitle | PCFS    
+AmbientIlluminance | uint | D | indicate the ambient illuminance extracted from the stream | AMIL    
+AmbientLightX | uint | D | indicate the ambient light x extracted from the stream | AMLX    
+AmbientLightY | uint | D | indicate the ambient light y extracted from the stream | AMLY    
 
 # Pixel formats  
   
@@ -761,6 +764,9 @@ mpd | dashin | dasher | application/dash+xml
 m3u8 | dashin | dasher | application/vnd.apple.mpegurl   
 3gm | dashin | dasher | application/vnd.3gpp.mpd   
 ism | dashin | dasher | application/vnd.ms-sstr+xml   
+cmfv | n/a | mp4mx | video/mp4 audio/mp4 application/mp4 video/3gpp audio/3gpp video/3gp2 audio/3gp2 video/iso.segment audio/iso.segment image/heif image/heic image/avci video/jp2 video/quicktime   
+cmfa | n/a | mp4mx | video/mp4 audio/mp4 application/mp4 video/3gpp audio/3gpp video/3gp2 audio/3gp2 video/iso.segment audio/iso.segment image/heif image/heic image/avci video/jp2 video/quicktime   
+cmft | n/a | mp4mx | video/mp4 audio/mp4 application/mp4 video/3gpp audio/3gpp video/3gp2 audio/3gp2 video/iso.segment audio/iso.segment image/heif image/heic image/avci video/jp2 video/quicktime   
 qcp | rfqcp | writeqcp | audio/qcelp audio/evr-qcp audio/smv-qcp   
 263 | rfh263 | writegen | video/h263   
 h263 | rfh263 | writegen | video/h263   
