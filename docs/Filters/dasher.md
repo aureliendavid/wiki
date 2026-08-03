@@ -91,6 +91,7 @@ _Note: If multiple streams in source, only the first stream will have an AS ID a
 - `HLSPL`: name of variant playlist, can use templates  
 - `HLSMExt`: list of extensions to add to master playlist entries, ['foo','bar=val'] added as `,foo,bar=val`  
 - `HLSVExt`: list of extensions to add to variant playlist, ['#foo','#bar=val'] added as `#foo \n #bar=val`  
+- `Discontinuity`: indicate a time discontinuity in source, triggering a new period  
 - Non-dash properties: `Bitrate`, `SAR`, `Language`, `Width`, `Height`, `SampleRate`, `NumChannels`, `Language`, `ID`, `DependencyID`, `FPS`, `Interlaced`, `Codec`. These properties are used to setup each representation and can be overridden on input PIDs using the general PID property settings (cf global help).  
 
     
@@ -364,6 +365,7 @@ If the DRM file uses `keyRoll=period`, this will generate:
 - second period clear  
 - third period crypted with another key  
 
+When period signaling is not explicit, [kpswitch](#kpswitch) can be used to force a new period whenever CENC key information changes.  
   
 ## Forced-Template mode  
 When [tpl_force](#tpl_force) is set, the [template](#template) string is not analyzed nor modified for missing elements.  
@@ -376,6 +378,15 @@ gpac -i SRC -o null:ext=mpd:tpl_force --template=pipe://mypipe
 This will trash the manifest and open `mypipe` as destination for the muxer result.  
 
 __Warning: Options for segment destination cannot be set through the [template](#template), global options must be used.__  
+  
+## Inband and outband events  
+Inband events syntax is a list of triplets {scheme_id_uri,value,stream_type} separated by '@'.  
+Example
+```
+gpac -i SRC -o dash.mpd::inband_event=https://aomedia.org/emsg/ID3@https://aomedia.org/emsg/ID3@audio,https://aomedia.org/emsg/ID3@www.nielsen.com:id3:v1@audio
+```
+  
+The doubled colon (::) is used to avoid escaping the colons in the nielsen.com value.  
   
 ## Batch Operations  
 The segmentation can be performed in multiple calls using a DASH context set with [state](#state).  
@@ -809,6 +820,9 @@ The segmenter adds the following properties to the output PIDs:
 </div>  
   
 <div markdown class="option">  
+<a id="kpswitch">__kpswitch__</a> (bool, default: _false_): force a new period when CENC key info changes, including encrypted/clear transitions  
+</div>  
+<div markdown class="option">  
 <a id="chain">__chain__</a> (str): URL of next MPD for regular chaining  
 </div>  
 <div markdown class="option">  
@@ -838,7 +852,8 @@ The segmenter adds the following properties to the output PIDs:
 <a id="tpl_force">__tpl_force__</a> (bool, default: _false_): use template string as is without trying to add extension or solve conflicts in names  
 </div>  
 <div markdown class="option">  
-<a id="inband_event" data-level="basic">__inband_event__</a> (bool, default: _false_): insert a default inband event stream in the DASH manifest  
+<a id="inband_event">__inband_event__</a> (strl): insert inband event in the DASH manifest described as triplets {schemeIdUri,value,streamType}  
+with streamType being "audio", "video", "text", or "all"  
 </div>  
 <div markdown class="option">  
 <a id="ttml_agg">__ttml_agg__</a> (bool, default: _false_): force aggregation of TTML samples of a DASH segment into a single sample  
@@ -847,6 +862,25 @@ The segmenter adds the following properties to the output PIDs:
 <a id="evte_agg">__evte_agg__</a> (bool, default: _false_): force aggregation of Event Track samples of a DASH segment into a single sample  
 </div>  
 <div markdown class="option">  
+<a id="scte35">__scte35__</a> (enum, default: _auto_): SCTE-35 signalling  
+
+- auto: 'xmlbin' or 'evte' depending on the input  
+- xmlbin: out-of-band (MPD) EventStream with xml+bin (recommended)  
+- inband: in-band `emsg` boxes  
+- all: signal everywhere detected  
+- none: no EventStream nor `emsg` boxes  
+</div>  
+  
+<div markdown class="option">  
 <a id="base64">__base64__</a> (bool, default: _false_): embed init segments in manifests as base64  
+</div>  
+<div markdown class="option">  
+<a id="td_limit">__td_limit__</a> (uint, default: _5_): number of seconds below which a time discontinuity is considered normal (eg loss) - 0 disables checking  
+</div>  
+<div markdown class="option">  
+<a id="td_detect">__td_detect__</a> (uint, default: _5_): number of seconds between DTS above which a discontinuity is triggered - 0 disables checking  
+</div>  
+<div markdown class="option">  
+<a id="sigfo">__sigfo__</a> (bool): use fragment offsets if available when generating index (implicit if sigfrag is used)  
 </div>  
   

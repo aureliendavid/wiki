@@ -362,6 +362,7 @@ OriginalPTS | luint | DP | indicate original PTS or PCR when remapping M2TS PCR 
 OriginalDTS | luint | DP | indicate original DTS when remapping M2TS PCR | ODTS    
 MABRBaseURLs | strl | D | optionnal URLs for MABR - if first is `none`source server is not declared as repair server | MABU    
 Forced | bool | DP | indicate packet is a forced subtitle | PCFS    
+TimeDiscontinuity | uint | D | indicate a time discontinuity in PID - the value increases by one between each discontinuity | PDIS    
 AmbientIlluminance | uint | D | indicate the ambient illuminance extracted from the stream | AMIL    
 AmbientLightX | uint | D | indicate the ambient light x extracted from the stream | AMLX    
 AmbientLightY | uint | D | indicate the ambient light y extracted from the stream | AMLY    
@@ -574,6 +575,7 @@ avsv avs3 | AVS3 Video
 avsa avs3 | AVS3 Audio    
 mhas | MPEG-H Audio    
 mhas | MPEG-H AudioMux    
+iamf | AOM IAMF (Immersive Audio Model and Formats)    
 prores apch | ProRes Video 422 HQ    
 prores apco | ProRes Video 422 Proxy    
 prores apcn | ProRes Video 422 STD    
@@ -797,9 +799,9 @@ mhvc | rfnalu | writegen | video/mhvc
 h266 | rfnalu | writegen | video/vvc   
 vvc | rfnalu | writegen | video/vvc   
 lvvc | rfnalu | writegen | video/vvc   
-mpg | m2psdmx | n/a | video/mpeg audio/mpeg video/mpegps   
-mpeg | m2psdmx | n/a | video/mpeg audio/mpeg video/mpegps   
-vob | m2psdmx | n/a | video/mpeg audio/mpeg video/mpegps   
+mpg | m2psdmx | n/a | video/mpeg video/mpegps   
+mpeg | m2psdmx | n/a | video/mpeg video/mpegps   
+vob | m2psdmx | n/a | video/mpeg video/mpegps   
 avi | avidmx | n/a | video/avi video/x-avi   
 srt | txtin | writegen | subtitle/srt   
 ttxt | txtin | writegen | subtitle/x-ttxt   
@@ -881,6 +883,7 @@ av1 | rfav1 | writegen | video/x-ivf video/av1
 av1b | rfav1 | writegen | video/x-ivf video/av1   
 ivf | rfav1 | writegen | video/x-ivf video/av1   
 prores | rfprores | writegen | video/prores   
+iamf | rfav1 | writegen | audio/iamf   
 txt | n/a | writegen | x-subtitle/srt subtitle/srt text/srt   
 xml | n/a | writegen | subtitle/ttml text/ttml application/xml+ttml   
 qcelp | n/a | writegen | audio/x-qcelp   
@@ -901,7 +904,6 @@ pl | flist | n/a | application/x-gpac-playlist
 ghix | ghidmx | dasher | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml application/x-gpac-ghi application/x-gpac-ghix   
 ghi | n/a | dasher | application/dash+xml video/vnd.3gpp.mpd audio/vnd.3gpp.mpd video/vnd.mpeg.dash.mpd audio/vnd.mpeg.dash.mpd audio/mpegurl video/mpegurl application/vnd.ms-sstr+xml application/x-gpac-ghi application/x-gpac-ghix   
 gsf | gsfdmx | gsfmx | application/x-gpac-sf   
-iamf | rfav1 | n/a | audio/iamf   
 `ignore | `n/a | writeuf | n/a   
 
 # Protocol Schemes  
@@ -943,6 +945,8 @@ smtp | httpin |  n/a
 smtps | httpin |  n/a  
 telnet | httpin |  n/a  
 tftp | httpin |  n/a  
+ws | httpin |  n/a  
+wss | httpin |  n/a  
 tcp | sockin | sockout  
 udp | sockin | sockout  
 tcpu | sockin | sockout  

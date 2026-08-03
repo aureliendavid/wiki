@@ -272,6 +272,9 @@ This will force the text stream to be used as a QT chapter track.
 </div>  
   
 <div markdown class="option">  
+<a id="force_seig">__force_seig__</a> (bool, default: _false_): force writing `seig` sample group for encrypted samples, even when all samples use the default single-key CENC configuration  
+</div>  
+<div markdown class="option">  
 <a id="sgpd_traf">__sgpd_traf__</a> (bool, default: _false_): store sample group descriptions in traf (duplicated for each traf). If not used, sample group descriptions are stored in the movie box  
 </div>  
 <div markdown class="option">  
@@ -333,7 +336,7 @@ This will force the text stream to be used as a QT chapter track.
 <div markdown class="option">  
 <a id="ase" data-level="basic">__ase__</a> (enum, default: _v0_): set audio sample entry mode for more than stereo layouts  
 
-- v0: use v0 signaling with channel count from stream (except for (e)AC3), recommended for backward compatibility  
+- v0: use v0 signaling with channel count from stream (except for (e)AC3/4), recommended for backward compatibility  
 - v0s: use v0 signaling and force channel count to 2 (stereo) if more than 2 channels  
 - v0bs: use v0 signaling from bitstream only  
 - v1: use v1 signaling, ISOBMFF style (will mux raw PCM as ISOBMFF style)  
@@ -469,5 +472,18 @@ This will force the text stream to be used as a QT chapter track.
 </div>  
 <div markdown class="option">  
 <a id="sfrag_tolerance">__sfrag_tolerance__</a> (uint, default: _0_): start fragment on SAP if previous fragment is not shorter than the indicated percentage of cdur  
+</div>  
+<div markdown class="option">  
+<a id="scte35">__scte35__</a> (enum, default: _auto_): SCTE-35 signalling  
+
+- auto: 'xmlbin' or 'evte' depending on the input  
+- xmlbin: out-of-band (MPD) EventStream with xml+bin (recommended)  
+- inband: in-band `emsg` boxes  
+- all: signal everywhere detected  
+- none: no EventStream nor `emsg` boxes  
+</div>  
+  
+<div markdown class="option">  
+<a id="auto_reorder">__auto_reorder__</a> (bool, default: _false_): reorder tracks in moov (first video, then audio, then text then other)  
 </div>  
   
