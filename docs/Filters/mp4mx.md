@@ -60,6 +60,14 @@ gpac -i source:1ItemID=1:#boxpatch=myfile.xml -o mux.mp4
     
 The box patch is applied before writing the initial `moov box in fragmented mode, or when writing the complete file otherwise.`  
 The box patch can either be a filename or the full XML string.  
+In a box path, `*` matches zero or more box levels and edits every match. Empty `Box` elements with paths `trak.*.mdcv` and `trak.*.clli` remove HDR metadata regardless of the sample entry type.  
+Wildcard paths without matches are ignored. Paths starting with `trak` or `traf` apply to all tracks unless a track ID is specified.  
+The [rmhdr](#rmhdr) option removes all `mdcv` and `clli` boxes after applying box patches.  
+Example
+```
+gpac -i source.mp4 -o mux.mp4:rmhdr
+```
+  
     
 
 # Tagging  
@@ -152,6 +160,9 @@ This will force the text stream to be used as a QT chapter track.
   
 <div markdown class="option">  
 <a id="m4sys">__m4sys__</a> (bool, default: _false_): force MPEG-4 Systems signaling of tracks  
+</div>  
+<div markdown class="option">  
+<a id="strack">__strack__</a> (bool, default: _false_): force single-track file  
 </div>  
 <div markdown class="option">  
 <a id="dref">__dref__</a> (bool, default: _false_): only reference data from source file - not compatible with all media sources  
@@ -395,6 +406,9 @@ This will force the text stream to be used as a QT chapter track.
 <a id="boxpatch">__boxpatch__</a> (str): apply box patch before writing  
 </div>  
 <div markdown class="option">  
+<a id="rmhdr">__rmhdr__</a> (bool, default: _false_): remove all mdcv and clli boxes  
+</div>  
+<div markdown class="option">  
 <a id="deps">__deps__</a> (bool, default: _true_): add samples dependencies information  
 </div>  
 <div markdown class="option">  
@@ -472,6 +486,9 @@ This will force the text stream to be used as a QT chapter track.
 </div>  
 <div markdown class="option">  
 <a id="sfrag_tolerance">__sfrag_tolerance__</a> (uint, default: _0_): start fragment on SAP if previous fragment is not shorter than the indicated percentage of cdur  
+</div>  
+<div markdown class="option">  
+<a id="preselection">__preselection__</a> (str): apply preselection entity  
 </div>  
 <div markdown class="option">  
 <a id="scte35">__scte35__</a> (enum, default: _auto_): SCTE-35 signalling  

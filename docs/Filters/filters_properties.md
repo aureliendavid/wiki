@@ -87,6 +87,7 @@ Timescale | uint |  | Media timescale (a timestamp delta of N is N/timescale sec
 ProfileLevel | uint | D | Profile and level indication | PRPL    
 DecoderConfig | mem |  | Decoder configuration data | DCFG    
 DecoderConfigEnhancement | mem |  | Decoder configuration data of the enhancement layer(s). Also used by 3GPP/Apple text streams to give the full sample description table used in SDP. | ECFG    
+Preselection | mem |  | Serialized preselection configuration | PRES    
 DSISuperset | bool |  | Decoder config is a superset of previous decoder config | DCFS    
 DecoderConfigIndex | uint |  | 1-based index of decoder config for ISO base media files | ICFG    
 SampleRate | uint |  | Audio sample rate | AUSR    
@@ -257,8 +258,10 @@ DFVariant | strl | DP | Value of variant playlist in forward mode | DHLV
 DFVariantName | strl | DP | Value of variant playlist name in forward mode | DHLN    
 DFPStart | luint | D | Value of active period start time in ms in forward mode | DPST    
 DFPckPStart | bool | DP | Indicate new period start (only set on first packets of non-first periods) | PDPS    
-HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS full segment encryption creation, Key URI otherwise ( decoding and sample-AES) | HLSK    
+HLSKey | str |  | URI, KEYFORMAT and KEYFORMATVERSIONS for HLS full segment encryption creation, Key URI otherwise (decoding and sample-AES) | HLSK    
 HLSIV | mem |  | Init Vector for HLS decode | HLSI    
+LAUrl | str |  | URLs for License Acquisition server, formatted as a comma-separated list of (System)URL | LAUR    
+CertUrl | str |  | Certificate URLs, formatted as a comma-separated list of (System)URL | CEUR    
 CKUrl | str |  | URL for ClearKey licence server | CCKU    
 ColorPrimaries | cprm | D | Color primaries | CPRM    
 ColorTransfer | ctfc | D | Color transfer characteristics | CTRC    
@@ -334,7 +337,7 @@ HasCRoll | bool |  | Indicates if key roll is used in CENC | CROL
 STSDAllTemplates | mem | D | ISOBMFF serialized sample description box for this PID | ISTA    
 STSDTemplateIdx | uint | D | Index of corresponding `STSDAllTemplates` | ISTI    
 PremuxType | uint |  | Main streamtype of the PID before mux, only used for ROUTE/MABR setup | PPST    
-CodecMerge | uint | D | Indicate the PID can be merged with other streams with same value for single decoding  (HEVC only for now) | PCMB    
+CodecMerge | uint | D | Indicate the PID can be merged with other streams with same value for single decoding (HEVC and AV1 only for now) | PCMB    
 RelativePath | bool | DP | Indicate the packet file name uses relative path | FNRL    
 ClearKeyID | mem | D | Key ID for ClearKey scheme | CCKI    
 DashSparse | bool | D | indicate DASH segments are generated in sparse mode (from context) | DSSG    

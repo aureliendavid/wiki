@@ -430,6 +430,8 @@ gpac -i SRC1 -o dash.mpd:segdur=2:state=CTX:sflush=end:keep_ts && gpac -i SRC2 -
   
 This will generate all dash segments for `SRC1` without looping/closing the period at end of input, then for `SRC2`. Timestamps of the sources will not be rewritten.  
   
+If [keep_ts](#keep_ts) is set but the new input does not continue the previous timeline, timestamps are not rewritten and a new period is created, as for in-session time discontinuities. Setting [td_detect](#td_detect) to 0 disables this detection.  
+  
 _Note: The default behaviour of MP4Box `-dash-ctx` option is to set the [loop](#loop) to true._  
   
 ## Output redirecting  
@@ -489,6 +491,9 @@ The segmenter adds the following properties to the output PIDs:
 <a id="segdur" data-level="basic">__segdur__</a> (frac, default: _0/0_): target segment duration in seconds. A value less than or equal to 0 defaults to 1.0 second  
 </div>  
 <div markdown class="option">  
+<a id="hls_tdur">__hls_tdur__</a> (frac, default: _0/0_): optional fixed HLS target duration in seconds; signal error if a segment exceeds it (0: legacy behavior)  
+</div>  
+<div markdown class="option">  
 <a id="tpl" data-level="basic">__tpl__</a> (bool, default: _true_): use template mode (multiple segment, template URLs)  
 </div>  
 <div markdown class="option">  
@@ -511,6 +516,9 @@ The segmenter adds the following properties to the output PIDs:
 </div>  
 <div markdown class="option">  
 <a id="align">__align__</a> (bool, default: _true_): enable segment time alignment between representations  
+</div>  
+<div markdown class="option">  
+<a id="ssai_align">__ssai_align__</a> (bool, default: _false_): opt-in strict A/V segment-cut coordination for HLS SSAI (video RAP is reference; incompatible video RAPs abort rather than drift)  
 </div>  
 <div markdown class="option">  
 <a id="sap" data-level="basic">__sap__</a> (bool, default: _true_): enable splitting segments at SAP boundaries  
@@ -784,6 +792,12 @@ The segmenter adds the following properties to the output PIDs:
 <a id="ckurl">__ckurl__</a> (str): set the ClearKey URL common to all encrypted streams (overridden by `CKUrl` pid property)  
 </div>  
 <div markdown class="option">  
+<a id="laurl">__laurl__</a> (str): set the License Acquisition URL common to all encrypted streams (overridden by `LAUrl` pid property)  
+</div>  
+<div markdown class="option">  
+<a id="certurl">__certurl__</a> (str): set the Certificate URL for Apple FairPlay (overridden by `CertUrl` pid property)  
+</div>  
+<div markdown class="option">  
 <a id="hls_absu">__hls_absu__</a> (enum, default: _no_): use absolute url in HLS generation using first URL in [base]()  
 
 - no: do not use absolute URL  
@@ -878,7 +892,7 @@ with streamType being "audio", "video", "text", or "all"
 <a id="td_limit">__td_limit__</a> (uint, default: _5_): number of seconds below which a time discontinuity is considered normal (eg loss) - 0 disables checking  
 </div>  
 <div markdown class="option">  
-<a id="td_detect">__td_detect__</a> (uint, default: _5_): number of seconds between DTS above which a discontinuity is triggered - 0 disables checking  
+<a id="td_detect">__td_detect__</a> (uint, default: _5_): number of seconds between DTS above which a discontinuity is triggered - 0 disables checking (may produce non-compliant streams)  
 </div>  
 <div markdown class="option">  
 <a id="sigfo">__sigfo__</a> (bool): use fragment offsets if available when generating index (implicit if sigfrag is used)  
